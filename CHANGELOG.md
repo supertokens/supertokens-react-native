@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [unreleased]
 
+- Added an optional `storage` adapter to `init` for apps that manage session persistence.
+
 ## [5.1.5] - 2025-07-25
 
 ### Changes

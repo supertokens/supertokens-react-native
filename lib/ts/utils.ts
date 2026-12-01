@@ -1,9 +1,8 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import AuthHttpRequest from "./fetch";
 import FrontToken from "./frontToken";
 import NormalisedURLDomain from "./normalisedURLDomain";
 import NormalisedURLPath from "./normalisedURLPath";
-import { InputType, NormalisedInputType, EventHandler, RecipeInterface, TokenType } from "./types";
+import { InputType, NormalisedInputType, EventHandler, RecipeInterface, SessionStorage, TokenType } from "./types";
 import { logDebugMessage } from "./logger";
 
 const LAST_ACCESS_TOKEN_UPDATE = "st-last-access-token-update";
@@ -124,6 +123,7 @@ export function validateAndNormaliseInputOrThrowError(options: InputType): Norma
     let tokenTransferMethod = options.tokenTransferMethod !== undefined ? options.tokenTransferMethod : "header";
 
     return {
+        storage: options.storage,
         apiDomain,
         apiBasePath,
         sessionExpiredStatusCode,
@@ -137,6 +137,13 @@ export function validateAndNormaliseInputOrThrowError(options: InputType): Norma
     };
 }
 
+export function getSessionStorage(): SessionStorage {
+    if (AuthHttpRequest.config !== undefined && AuthHttpRequest.config.storage !== undefined) {
+        return AuthHttpRequest.config.storage;
+    }
+    return require("@react-native-async-storage/async-storage").default;
+}
+
 export function setToken(tokenType: TokenType, value: string) {
     const name = getStorageNameForToken(tokenType);
     logDebugMessage(`setToken: saved ${tokenType} token in storage`);
@@ -147,10 +154,10 @@ export function setToken(tokenType: TokenType, value: string) {
 export async function storeInStorage(name: string, value: string, expiry: number) {
     const storageKey = `st-storage-item-${name}`;
     if (value === "") {
-        return await AsyncStorage.removeItem(storageKey);
+        return await getSessionStorage().removeItem(storageKey);
     }
 
-    return await AsyncStorage.setItem(storageKey, value);
+    return await getSessionStorage().setItem(storageKey, value);
 }
 
 /**
@@ -180,7 +187,7 @@ export function getStorageNameForToken(tokenType: TokenType) {
 }
 
 async function getFromStorage(name: string) {
-    const itemInStorage = await AsyncStorage.getItem(`st-storage-item-${name}`);
+    const itemInStorage = await getSessionStorage().getItem(`st-storage-item-${name}`);
 
     if (itemInStorage === null) {
         return undefined;

@@ -1,9 +1,10 @@
-import { InputType, NormalisedInputType, TokenType } from "./types";
+import { InputType, NormalisedInputType, SessionStorage, TokenType } from "./types";
 export declare function isAnIpAddress(ipaddress: string): boolean;
 export declare function normaliseURLDomainOrThrowError(input: string): string;
 export declare function normaliseURLPathOrThrowError(input: string): string;
 export declare function normaliseSessionScopeOrThrowError(cookieDomain: string): string;
 export declare function validateAndNormaliseInputOrThrowError(options: InputType): NormalisedInputType;
+export declare function getSessionStorage(): SessionStorage;
 export declare function setToken(tokenType: TokenType, value: string): Promise<void>;
 export declare function storeInStorage(name: string, value: string, expiry: number): Promise<void>;
 /**

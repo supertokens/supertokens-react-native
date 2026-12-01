@@ -14,7 +14,7 @@
  */
 
 import AuthHttpRequestFetch from "./fetch";
-import { InputType, RecipeInterface } from "./types";
+import { InputType, RecipeInterface, SessionStorage } from "./types";
 import { getTokenForHeaderAuth } from "./utils";
 
 export default class AuthHttpRequest {
@@ -99,4 +99,4 @@ export let doesSessionExist = AuthHttpRequest.doesSessionExist;
 export let addAxiosInterceptors = AuthHttpRequest.addAxiosInterceptors;
 export let signOut = AuthHttpRequest.signOut;
 export let getAccessToken = AuthHttpRequest.getAccessToken;
-export { RecipeInterface, InputType };
+export { RecipeInterface, InputType, SessionStorage };
