@@ -1,7 +1,6 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import AuthHttpRequest from "./fetch";
 import { decode as atob } from "base-64";
-import { getLocalSessionState, saveLastAccessTokenUpdate, setToken } from "./utils";
+import { getSessionStorage, getLocalSessionState, saveLastAccessTokenUpdate, setToken } from "./utils";
 import { logDebugMessage } from "./logger";
 import AntiCSRF from "./antiCsrf";
 
@@ -17,7 +16,7 @@ export default class FrontToken {
 
     private static async getFrontTokenFromStorage(): Promise<string | null> {
         logDebugMessage("getFrontTokenFromStorage: called");
-        let frontTokenFromStorage = await AsyncStorage.getItem(FRONT_TOKEN_KEY);
+        let frontTokenFromStorage = await getSessionStorage().getItem(FRONT_TOKEN_KEY);
 
         if (frontTokenFromStorage !== null) {
             let value = "; " + frontTokenFromStorage;
@@ -100,9 +99,9 @@ export default class FrontToken {
         logDebugMessage("setFrontToken: called");
         async function setFrontTokenToStorage(frontToken: string | undefined) {
             if (frontToken === undefined) {
-                await AsyncStorage.removeItem(FRONT_TOKEN_KEY);
+                await getSessionStorage().removeItem(FRONT_TOKEN_KEY);
             } else {
-                await AsyncStorage.setItem(FRONT_TOKEN_KEY, frontToken);
+                await getSessionStorage().setItem(FRONT_TOKEN_KEY, frontToken);
             }
         }
 

@@ -6,7 +6,14 @@ export type Event = {
     sessionExpiredOrRevoked: boolean;
 };
 export type EventHandler = (event: Event) => void;
+export type SessionStorage = {
+    getItem(key: string): string | null | Promise<string | null>;
+    setItem(key: string, value: string): void | Promise<void>;
+    removeItem(key: string): void | Promise<void>;
+};
 export type InputType = {
+    /** Storage for all persisted session values. Defaults to React Native AsyncStorage. */
+    storage?: SessionStorage;
     enableDebugLogs?: boolean;
     apiDomain: string;
     apiBasePath?: string;
@@ -35,6 +42,7 @@ export type InputType = {
     };
 };
 export type NormalisedInputType = {
+    storage?: SessionStorage;
     apiDomain: string;
     apiBasePath: string;
     sessionExpiredStatusCode: number;

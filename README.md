@@ -14,6 +14,10 @@ Learn more at https://supertokens.io
 ## Documentation
 To see documentation, please click [here](https://supertokens.io/docs/community/introduction).
 
+### Custom session storage
+
+Pass a storage adapter to `SuperTokens.init({ apiDomain, storage })` to keep session data in your app's chosen store. The adapter implements `getItem(key)`, `setItem(key, value)`, and `removeItem(key)`. Values are strings, a missing key returns `null`, and each method can return a promise. Use persistent storage appropriate for session tokens. Omitting the adapter uses React Native AsyncStorage. When switching an existing installation to another store, migrate its session data or have the user sign in again.
+
 ## Contributing
 Please refer to the [CONTRIBUTING.md](https://github.com/supertokens/supertokens-react-native/blob/master/CONTRIBUTING.md) file in this repo.
 

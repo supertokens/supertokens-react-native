@@ -65,6 +65,9 @@ export default class AuthHttpRequest {
         AuthHttpRequest.refreshTokenUrl = config.apiDomain + config.apiBasePath + "/session/refresh";
         AuthHttpRequest.signOutUrl = config.apiDomain + config.apiBasePath + "/signout";
         AuthHttpRequest.rid = "session";
+        if (AuthHttpRequest.config !== undefined && AuthHttpRequest.config.storage !== config.storage) {
+            AntiCSRF.clearCache();
+        }
         AuthHttpRequest.config = config;
 
         if (AuthHttpRequest.env.__supertokensOriginalFetch === undefined) {

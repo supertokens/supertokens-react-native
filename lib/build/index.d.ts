@@ -1,4 +1,4 @@
-import { InputType, RecipeInterface } from "./types";
+import { InputType, RecipeInterface, SessionStorage } from "./types";
 export default class AuthHttpRequest {
     private static axiosInterceptorQueue;
     static init(options: InputType): void;
@@ -18,4 +18,4 @@ export declare let doesSessionExist: () => Promise<boolean>;
 export declare let addAxiosInterceptors: (axiosInstance: any) => void;
 export declare let signOut: () => Promise<void>;
 export declare let getAccessToken: () => Promise<string | undefined>;
-export { RecipeInterface, InputType };
+export { RecipeInterface, InputType, SessionStorage };

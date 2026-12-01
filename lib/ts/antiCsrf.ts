@@ -13,8 +13,7 @@
  * under the License.
  */
 
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getLocalSessionState } from "./utils";
+import { getSessionStorage, getLocalSessionState } from "./utils";
 import { logDebugMessage } from "./logger";
 
 const TOKEN_KEY = "supertokens-rn-anticsrf-key";
@@ -38,7 +37,7 @@ export default class AntiCSRF {
         }
 
         async function getAntiCSRFFromStorage(): Promise<string | null> {
-            let fromStorage = await AsyncStorage.getItem(TOKEN_KEY);
+            let fromStorage = await getSessionStorage().getItem(TOKEN_KEY);
 
             if (fromStorage !== null) {
                 return fromStorage;
@@ -122,7 +121,7 @@ export default class AntiCSRF {
             if (antiCSRFToken === undefined) {
                 await AntiCSRF.removeToken();
             } else {
-                await AsyncStorage.setItem(TOKEN_KEY, antiCSRFToken);
+                await getSessionStorage().setItem(TOKEN_KEY, antiCSRFToken);
             }
         }
 
@@ -142,9 +141,13 @@ export default class AntiCSRF {
         };
     }
 
+    static clearCache() {
+        AntiCSRF.tokenInfo = undefined;
+    }
+
     static async removeToken() {
         logDebugMessage("AntiCSRF.removeToken: called");
         AntiCSRF.tokenInfo = undefined;
-        await AsyncStorage.removeItem(TOKEN_KEY);
+        await getSessionStorage().removeItem(TOKEN_KEY);
     }
 }
